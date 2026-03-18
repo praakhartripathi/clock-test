@@ -4,9 +4,36 @@
   "description": "A focused Pomodoro desktop app for macOS built with Electron.",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dir"
   },
   "devDependencies": {
-    "electron": "^37.2.0"
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.praakhartripathi.pomodore",
+    "productName": "Pomodore",
+    "files": [
+      "index.html",
+      "main.js",
+      "mini.html",
+      "mini-renderer.js",
+      "package.json",
+      "preload.js",
+      "renderer.js",
+      "styles.css"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    }
   }
 }

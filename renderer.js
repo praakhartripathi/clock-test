@@ -73,6 +73,17 @@ function getActivePreset() {
   return presets[state.presetIndex];
 }
 
+function syncCompactTimer() {
+  const phaseConfig = getPhaseConfig();
+  const statusLabel = state.isRunning ? "Running" : state.remainingSeconds === state.totalSeconds ? "Ready" : "Paused";
+
+  window.pomodoreAPI.syncCompactTimer({
+    phaseLabel: phaseConfig.label,
+    timeRemaining: formatDuration(state.remainingSeconds),
+    statusLabel
+  });
+}
+
 function getPhaseConfig(phase = state.currentPhase) {
   const preset = getActivePreset();
 
@@ -118,6 +129,7 @@ function createPresetCards() {
       state.sessionInCycle = 1;
       stopTimer();
       setPhase("focus");
+      window.pomodoreAPI.hideCompactTimer();
       createPresetCards();
       render();
     });
@@ -169,6 +181,7 @@ function render() {
   elements.ringProgress.style.strokeDashoffset = String(strokeOffset);
   elements.phaseCard.style.background = state.currentPhase === "focus" ? "rgba(255, 255, 255, 0.72)" : "rgba(243, 209, 188, 0.7)";
 
+  syncCompactTimer();
   renderHistory();
 }
 
@@ -239,6 +252,7 @@ elements.toggleButton.addEventListener("click", () => {
     return;
   }
 
+  window.pomodoreAPI.showCompactTimer();
   state.isRunning = true;
   state.timerId = setInterval(tick, 1000);
   render();
@@ -247,6 +261,7 @@ elements.toggleButton.addEventListener("click", () => {
 elements.resetButton.addEventListener("click", () => {
   stopTimer();
   setPhase(state.currentPhase);
+  window.pomodoreAPI.hideCompactTimer();
   render();
 });
 

@@ -30,6 +30,11 @@ body {
     linear-gradient(160deg, #f8f3e7 0%, #f1e7d2 46%, #ead8bf 100%);
 }
 
+.mini-body {
+  min-height: auto;
+  background: transparent;
+}
+
 .app-shell {
   width: min(100%, 460px);
   margin: 0 auto;
@@ -320,6 +325,53 @@ button:hover {
 .history-duration {
   font-weight: 700;
   color: var(--accent-strong);
+}
+
+.mini-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 220px;
+  min-height: 120px;
+  padding: 18px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  background: rgba(31, 26, 22, 0.9);
+  color: #fff8f1;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(16, 10, 6, 0.32);
+}
+
+.mini-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff8f1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mini-phase {
+  padding-right: 44px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 241, 0.72);
+}
+
+.mini-time {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-status {
+  font-size: 0.95rem;
+  color: rgba(255, 248, 241, 0.82);
 }
 
 @media (max-width: 480px) {
