@@ -1,0 +1,12 @@
+{
+  "name": "pomodore-desktop",
+  "version": "1.0.0",
+  "description": "A focused Pomodoro desktop app for macOS built with Electron.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

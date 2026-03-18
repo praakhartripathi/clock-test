@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodore</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Mac desktop focus timer</p>
+        <div class="hero-copy">
+          <h1>Pomodore</h1>
+          <p>Run deliberate work sprints, take cleaner breaks, and keep a visible rhythm through the day.</p>
+        </div>
+        <div class="phase-card" id="phase-card">
+          <span class="phase-label" id="phase-label">Focus block</span>
+          <span class="phase-detail" id="phase-detail">Session 1 of 4</span>
+        </div>
+      </section>
+
+      <section class="timer-panel">
+        <div class="timer-ring">
+          <svg viewBox="0 0 220 220" class="ring-svg" aria-hidden="true">
+            <circle class="ring-track" cx="110" cy="110" r="92"></circle>
+            <circle class="ring-progress" id="ring-progress" cx="110" cy="110" r="92"></circle>
+          </svg>
+          <div class="timer-core">
+            <span class="timer-caption" id="timer-caption">Time remaining</span>
+            <div class="timer-value" id="timer-value">25:00</div>
+            <div class="timer-subtitle" id="timer-subtitle">Ready to begin</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="ghost-button" id="reset-button">Reset</button>
+          <button class="primary-button" id="toggle-button">Start</button>
+          <button class="ghost-button" id="skip-button">Skip</button>
+        </div>
+      </section>
+
+      <section class="preset-panel">
+        <div class="section-heading">
+          <h2>Rhythms</h2>
+          <p>Pick the pace that matches the work in front of you.</p>
+        </div>
+        <div class="preset-grid" id="preset-grid"></div>
+      </section>
+
+      <section class="stats-panel">
+        <div class="section-heading">
+          <h2>Today</h2>
+          <p>Quick signal on how much deep work you’ve banked.</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Focus sessions</span>
+            <strong class="stat-value" id="sessions-completed">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Focus minutes</span>
+            <strong class="stat-value" id="minutes-completed">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Current streak</span>
+            <strong class="stat-value" id="streak-completed">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="history-panel">
+        <div class="section-heading">
+          <h2>Recent rounds</h2>
+          <p>Each completed focus block is logged here.</p>
+        </div>
+        <div class="history-list" id="history-list">
+          <p class="history-empty">No completed sessions yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
